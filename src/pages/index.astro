@@ -1,0 +1,436 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { maisonMeta, timepieces } from '../data/timepieces';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const complications = ['All', 'Chronograph', 'Tourbillon', 'Dress', 'GMT'];
+const materials = ['All', '18k Rose Gold', 'Grade 5 Titanium', 'Platinum 950'];
+---
+
+<EditorialLayout title={`${maisonMeta.brand} | Geneva Horology`}>
+  <section class="au-hero">
+    <div class="au-wrap au-hero-grid">
+      <div>
+        <p class="au-eyebrow" style="color: var(--au-gold);">Geneva Independent Manufacture</p>
+        <h1 class="au-h1">Mechanical permanence, sculpted in quiet proportions.</h1>
+        <p class="au-hero-lead">
+          {maisonMeta.description}
+        </p>
+        <div class="au-hero-actions">
+          <a href="#collections" class="au-btn">Explore Collection</a>
+          <a href={`${base}/atelier`} class="au-btn au-btn--outline">Visit the Atelier</a>
+        </div>
+      </div>
+
+      <div class="au-hero-watch" aria-hidden="true">
+        <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="160" cy="160" r="134" stroke="#B89758" stroke-width="1.5" stroke-opacity="0.45" />
+          <circle cx="160" cy="160" r="112" fill="#14161B" stroke="#B89758" stroke-width="2" />
+          <circle cx="160" cy="160" r="96" stroke="#F6F3EC" stroke-opacity="0.16" stroke-dasharray="2 8" />
+          <line x1="160" y1="60" x2="160" y2="74" stroke="#B89758" stroke-width="2" />
+          <line x1="160" y1="246" x2="160" y2="260" stroke="#B89758" stroke-width="2" />
+          <line x1="60" y1="160" x2="74" y2="160" stroke="#B89758" stroke-width="2" />
+          <line x1="246" y1="160" x2="260" y2="160" stroke="#B89758" stroke-width="2" />
+          <circle cx="160" cy="204" r="24" stroke="#B89758" stroke-opacity="0.55" />
+          <line x1="160" y1="160" x2="160" y2="96" stroke="#F6F3EC" stroke-width="3" stroke-linecap="round" />
+          <line x1="160" y1="160" x2="212" y2="188" stroke="#B89758" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="160" cy="160" r="5" fill="#B89758" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="collections" class="au-section">
+    <div class="au-wrap">
+      <div class="au-cat-head">
+        <div>
+          <p class="au-eyebrow">2026 Calibers</p>
+          <h2 class="au-h2">Curated Timepiece Archive</h2>
+        </div>
+        <p class="au-count" id="au-filter-count" aria-live="polite">
+          Showing {timepieces.length} of {timepieces.length} references
+        </p>
+      </div>
+
+      <div class="au-filters" role="region" aria-label="Collection filters">
+        <div class="au-filter-group">
+          <span class="au-filter-label">Complication</span>
+          <div class="au-filter-pills">
+            {complications.map((c) => (
+              <button
+                type="button"
+                class="au-pill"
+                data-filter-comp={c}
+                aria-pressed={c === 'All' ? 'true' : 'false'}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="au-filter-group">
+          <span class="au-filter-label">Case Material</span>
+          <div class="au-filter-pills">
+            {materials.map((m) => (
+              <button
+                type="button"
+                class="au-pill"
+                data-filter-mat={m}
+                aria-pressed={m === 'All' ? 'true' : 'false'}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="au-grid" id="au-catalog-grid">
+        {timepieces.map((watch) => (
+          <article
+            class="au-card"
+            data-watch-card
+            data-comp={watch.complication}
+            data-mat={watch.material}
+          >
+            <div class="au-card-dial">
+              <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                <circle cx="90" cy="90" r="68" fill={watch.dialTone} stroke="#B89758" stroke-width="2" />
+                <circle cx="90" cy="90" r="56" stroke={watch.handAccent} stroke-opacity="0.28" />
+                <line x1="90" y1="30" x2="90" y2="38" stroke={watch.handAccent} stroke-width="2" />
+                <line x1="90" y1="142" x2="90" y2="150" stroke={watch.handAccent} stroke-width="2" />
+                <line x1="30" y1="90" x2="38" y2="90" stroke={watch.handAccent} stroke-width="2" />
+                <line x1="142" y1="90" x2="150" y2="90" stroke={watch.handAccent} stroke-width="2" />
+                <line x1="90" y1="90" x2="90" y2="52" stroke={watch.handAccent} stroke-width="2.5" stroke-linecap="round" />
+                <line x1="90" y1="90" x2="120" y2="108" stroke="#B89758" stroke-width="2" stroke-linecap="round" />
+                <circle cx="90" cy="90" r="3.5" fill="#B89758" />
+              </svg>
+            </div>
+            <div class="au-card-body">
+              <div class="au-card-top">
+                <span class="au-ref">{watch.ref} | {watch.edition}</span>
+                <span class="au-price">{watch.priceChf}</span>
+              </div>
+              <h3 class="au-h3">{watch.name}</h3>
+              <p class="au-story">{watch.story}</p>
+              <dl class="au-specs">
+                <div><dt>Complication</dt><dd>{watch.complication}</dd></div>
+                <div><dt>Case</dt><dd>{watch.material}</dd></div>
+                <div><dt>Caliber</dt><dd>{watch.caliber}</dd></div>
+                <div><dt>Reserve</dt><dd>{watch.powerReserveHours}h / {watch.diameterMm}mm</dd></div>
+              </dl>
+              <button type="button" class="au-inspect-btn" data-inspect-ref={watch.ref}>
+                Record Dossier Interest
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="telemetry" class="au-section au-telemetry-sec">
+    <div class="au-wrap au-telemetry-box">
+      <div>
+        <p class="au-eyebrow">Privacy-First Instrumentation</p>
+        <h2 class="au-h2">First-Party Telemetry (<code>aurum:journey</code>)</h2>
+        <p class="au-story">
+          Every filter selection and dossier inspection appends an anonymous, PII-free milestone to <code>sessionStorage</code> under <code>aurum:journey</code> and dispatches a native <code>CustomEvent</code>. No cookies or third-party trackers are used.
+        </p>
+      </div>
+      <div class="au-telemetry-log" aria-live="polite">
+        <div class="au-telemetry-head">
+          <span>Live Session Events</span>
+          <span id="au-journey-count">0 events</span>
+        </div>
+        <pre id="au-journey-pre">[]</pre>
+      </div>
+    </div>
+  </section>
+</EditorialLayout>
+
+<script is:inline>
+  (function () {
+    var activeComp = 'All';
+    var activeMat = 'All';
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-watch-card]'));
+    var countEl = document.getElementById('au-filter-count');
+
+    function updateFilter() {
+      var visible = 0;
+      cards.forEach(function (card) {
+        var matchComp = activeComp === 'All' || card.getAttribute('data-comp') === activeComp;
+        var matchMat = activeMat === 'All' || card.getAttribute('data-mat') === activeMat;
+        var show = matchComp && matchMat;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (countEl) {
+        countEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' references';
+      }
+      if (window.aurumJourney) {
+        window.aurumJourney.track('catalog_filter', {
+          complication: activeComp,
+          material: activeMat,
+          visible: visible,
+        });
+      }
+    }
+
+    document.querySelectorAll('[data-filter-comp]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeComp = btn.getAttribute('data-filter-comp') || 'All';
+        document.querySelectorAll('[data-filter-comp]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        updateFilter();
+      });
+    });
+
+    document.querySelectorAll('[data-filter-mat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeMat = btn.getAttribute('data-filter-mat') || 'All';
+        document.querySelectorAll('[data-filter-mat]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        updateFilter();
+      });
+    });
+
+    document.querySelectorAll('[data-inspect-ref]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var ref = btn.getAttribute('data-inspect-ref');
+        btn.textContent = 'Recorded (' + ref + ')';
+        if (window.aurumJourney) {
+          window.aurumJourney.track('dossier_interest', { ref: ref });
+        }
+      });
+    });
+
+    function renderJourney(history) {
+      var pre = document.getElementById('au-journey-pre');
+      var cnt = document.getElementById('au-journey-count');
+      if (cnt) cnt.textContent = history.length + ' events';
+      if (pre) pre.textContent = JSON.stringify(history.slice(-4), null, 2);
+    }
+
+    window.addEventListener('aurum:journey', function (ev) {
+      if (ev.detail && ev.detail.history) renderJourney(ev.detail.history);
+    });
+
+    if (window.aurumJourney) {
+      renderJourney(window.aurumJourney.history());
+    }
+  })();
+</script>
+
+<style>
+  .au-hero {
+    background: var(--au-obsidian);
+    color: var(--au-alabaster);
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+  .au-hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .au-hero-lead {
+    margin: 22px 0 30px;
+    max-width: 54ch;
+    color: rgba(246, 243, 236, 0.78);
+    font-size: 1.1rem;
+  }
+  .au-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .au-hero-watch svg {
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+    display: block;
+  }
+  .au-section {
+    padding-block: clamp(60px, 8vw, 104px);
+  }
+  .au-cat-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .au-count {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--au-ink-mute);
+  }
+  .au-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background: var(--au-cream);
+    border: 1px solid var(--au-line);
+    margin-bottom: 32px;
+  }
+  .au-filter-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--au-bronze);
+    margin-bottom: 10px;
+  }
+  .au-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .au-pill {
+    appearance: none;
+    border: 1px solid var(--au-line);
+    background: var(--au-alabaster);
+    color: var(--au-ink);
+    font-family: var(--au-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .au-pill[aria-pressed="true"] {
+    background: var(--au-obsidian);
+    color: var(--au-alabaster);
+    border-color: var(--au-obsidian);
+  }
+  .au-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .au-card {
+    border: 1px solid var(--au-line);
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+  .au-card[hidden] {
+    display: none;
+  }
+  .au-card-dial {
+    background: var(--au-cream);
+    padding: 28px;
+    display: grid;
+    place-items: center;
+    border-bottom: 1px solid var(--au-line);
+  }
+  .au-card-dial svg {
+    width: 148px;
+    height: 148px;
+  }
+  .au-card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .au-card-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--au-bronze);
+    margin-bottom: 8px;
+  }
+  .au-price {
+    color: var(--au-ink);
+  }
+  .au-story {
+    margin: 10px 0 16px;
+    font-size: 0.9rem;
+    color: var(--au-ink-soft);
+  }
+  .au-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--au-line);
+    font-size: 0.8rem;
+  }
+  .au-specs dt {
+    color: var(--au-ink-mute);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .au-specs dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+  .au-inspect-btn {
+    margin-top: auto;
+    appearance: none;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--au-obsidian);
+    background: transparent;
+    color: var(--au-obsidian);
+    font-family: var(--au-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .au-inspect-btn:hover {
+    background: var(--au-obsidian);
+    color: var(--au-alabaster);
+  }
+  .au-telemetry-sec {
+    background: var(--au-cream);
+    border-top: 1px solid var(--au-line);
+  }
+  .au-telemetry-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .au-telemetry-log {
+    background: var(--au-obsidian);
+    color: var(--au-alabaster);
+    border: 1px solid var(--au-line-gold);
+    padding: 16px;
+  }
+  .au-telemetry-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--au-gold);
+    margin-bottom: 10px;
+  }
+  .au-telemetry-log pre {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    overflow-x: auto;
+    color: rgba(246, 243, 236, 0.86);
+  }
+  @media (max-width: 960px) {
+    .au-hero-grid, .au-grid, .au-filters, .au-telemetry-box {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

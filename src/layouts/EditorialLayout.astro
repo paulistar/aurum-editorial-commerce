@@ -1,0 +1,176 @@
+---
+import '../styles/aurum.css';
+import { maisonMeta } from '../data/timepieces';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${maisonMeta.brand} | ${maisonMeta.tagline}`,
+  description = maisonMeta.description,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homeHref = `${base}/`;
+const atelierHref = `${base}/atelier`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="au-header">
+      <div class="au-wrap au-header-inner">
+        <a href={homeHref} class="au-brand">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="24" stroke="var(--au-gold)" stroke-width="2.5" />
+            <circle cx="32" cy="32" r="3.5" fill="var(--au-gold)" />
+            <line x1="32" y1="32" x2="32" y2="15" stroke="currentColor" stroke-width="2.5" />
+            <line x1="32" y1="32" x2="44" y2="39" stroke="var(--au-gold)" stroke-width="2" />
+          </svg>
+          <span>{maisonMeta.brand}</span>
+        </a>
+        <nav class="au-nav" aria-label="Primary">
+          <a href={`${homeHref}#collections`}>Collections</a>
+          <a href={atelierHref}>Atelier</a>
+          <a href={`${homeHref}#telemetry`}>Telemetry</a>
+        </nav>
+      </div>
+    </header>
+
+    <script is:inline>
+      /* First-party PII-free telemetry: aurum:journey */
+      (function () {
+        var STORAGE_KEY = 'aurum:journey';
+        function readJourney() {
+          try {
+            var raw = sessionStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+          } catch (e) {
+            return [];
+          }
+        }
+        function recordJourney(eventType, detail) {
+          var list = readJourney();
+          var entry = {
+            t: new Date().toISOString(),
+            path: window.location.pathname,
+            event: eventType,
+            detail: detail || null,
+          };
+          list.push(entry);
+          if (list.length > 25) list = list.slice(-25);
+          try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+          window.dispatchEvent(new CustomEvent('aurum:journey', { detail: { entry: entry, history: list } }));
+          if (navigator.sendBeacon && window.location.protocol.indexOf('http') === 0) {
+            try {
+              var blob = new Blob([JSON.stringify(entry)], { type: 'application/json' });
+              navigator.sendBeacon('/api/telemetry', blob);
+            } catch (e) {}
+          }
+        }
+        window.aurumJourney = {
+          track: recordJourney,
+          history: readJourney,
+        };
+        recordJourney('page_view', { title: document.title });
+      })();
+    </script>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="au-footer">
+      <div class="au-wrap au-footer-inner">
+        <div>
+          <p class="au-footer-title">{maisonMeta.brand}</p>
+          <p class="au-footer-meta">{maisonMeta.city} | {maisonMeta.email}</p>
+        </div>
+        <p class="au-footer-meta">MIT Open-Source Editorial Commerce Reference</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .au-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--au-obsidian);
+    color: var(--au-alabaster);
+    border-bottom: 1px solid rgba(184, 151, 88, 0.25);
+  }
+  .au-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    gap: 20px;
+  }
+  .au-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--au-alabaster);
+    text-decoration: none;
+    font-family: var(--au-serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+  }
+  .au-nav {
+    display: flex;
+    gap: 26px;
+  }
+  .au-nav a {
+    color: rgba(246, 243, 236, 0.8);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .au-nav a:hover {
+    color: var(--au-gold);
+  }
+  .au-footer {
+    background: var(--au-obsidian);
+    color: var(--au-alabaster);
+    padding-block: 42px;
+    border-top: 1px solid rgba(184, 151, 88, 0.25);
+  }
+  .au-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .au-footer-title {
+    margin: 0 0 4px;
+    font-family: var(--au-serif);
+    font-size: 1.15rem;
+  }
+  .au-footer-meta {
+    margin: 0;
+    font-size: 0.84rem;
+    color: rgba(246, 243, 236, 0.64);
+  }
+</style>

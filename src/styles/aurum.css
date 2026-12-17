@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Maison Aurum : Luxury Editorial Design System
+   Typography: Newsreader (display/editorial) + Plus Jakarta Sans (UI/specs)
+   ========================================================================== */
+
+:root {
+  --au-obsidian: #0E0F12;
+  --au-charcoal: #181A20;
+  --au-alabaster: #F6F3EC;
+  --au-cream: #EDE8DC;
+  --au-gold: #B89758;
+  --au-bronze: #7A5E34;
+  --au-ink: #17181C;
+  --au-ink-soft: rgba(23, 24, 28, 0.78);
+  --au-ink-mute: rgba(23, 24, 28, 0.68);
+  --au-line: rgba(23, 24, 28, 0.14);
+  --au-line-gold: rgba(184, 151, 88, 0.35);
+
+  --au-serif: "Newsreader", Georgia, serif;
+  --au-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--au-alabaster);
+  color: var(--au-ink);
+  font-family: var(--au-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--au-alabaster);
+  color: var(--au-ink);
+  line-height: 1.6;
+}
+
+.au-wrap {
+  width: 100%;
+  max-width: 1260px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 52px);
+}
+
+.au-eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--au-bronze);
+}
+
+.au-h1 {
+  font-family: var(--au-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 4.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.au-h2 {
+  font-family: var(--au-serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.au-h3 {
+  font-family: var(--au-serif);
+  font-weight: 500;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.au-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  font-family: var(--au-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--au-gold);
+  background: var(--au-gold);
+  color: var(--au-obsidian);
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.au-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.au-btn--outline {
+  background: transparent;
+  color: var(--au-alabaster);
+  border-color: rgba(246, 243, 236, 0.36);
+}

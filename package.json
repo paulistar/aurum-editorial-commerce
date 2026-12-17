@@ -1,0 +1,19 @@
+{
+  "name": "aurum-editorial-commerce",
+  "version": "1.0.0",
+  "description": "Clean-room Astro 5 luxury editorial commerce showcase with Node HTTP production server (CSP-Report-Only + security headers), Newsreader + Plus Jakarta Sans design system, interactive collection filters, and privacy-first telemetry.",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4322",
+    "build": "astro check && astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "start": "node server.mjs",
+    "test": "node --test tests/server.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^5.18.2",
+    "typescript": "^5.8.3"
+  }
+}

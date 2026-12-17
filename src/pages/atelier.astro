@@ -1,0 +1,72 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { maisonMeta } from '../data/timepieces';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<EditorialLayout
+  title={`Atelier | ${maisonMeta.brand}`}
+  description="Independent horological engineering, hand-bevelled bridges, and small-batch movement assembly in Geneva."
+>
+  <section class="au-atelier">
+    <div class="au-wrap au-atelier-wrap">
+      <p class="au-eyebrow">Geneva Manufacture</p>
+      <h1 class="au-h1">The Atelier</h1>
+      <p class="au-atelier-lead">
+        Each Maison Aurum caliber is assembled by a single watchmaker from raw German silver plates to final six-position regulation.
+      </p>
+
+      <div class="au-atelier-grid">
+        <article class="au-atelier-card">
+          <h2 class="au-h3">Hand-Bevelled Bridges</h2>
+          <p>Interior angles are shaped with boxwood sticks and diamond paste over 18 hours per movement.</p>
+        </article>
+        <article class="au-atelier-card">
+          <h2 class="au-h3">Grand Feu Enamel</h2>
+          <p>Dials are kiln-fired at 820 degrees Celsius across seven coats for permanent tonal depth.</p>
+        </article>
+        <article class="au-atelier-card">
+          <h2 class="au-h3">Acoustic Regulation</h2>
+          <p>Every escapement is tested across thermal cycles and acoustic chambers prior to casing.</p>
+        </article>
+      </div>
+
+      <div style="margin-top: 36px;">
+        <a href={`${base}/`} class="au-btn">Return to Collection</a>
+      </div>
+    </div>
+  </section>
+</EditorialLayout>
+
+<style>
+  .au-atelier {
+    padding-block: clamp(60px, 8vw, 108px);
+  }
+  .au-atelier-lead {
+    margin: 18px 0 36px;
+    max-width: 58ch;
+    font-size: 1.12rem;
+    color: var(--au-ink-soft);
+  }
+  .au-atelier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .au-atelier-card {
+    padding: 26px;
+    border: 1px solid var(--au-line);
+    background: #FFFFFF;
+  }
+  .au-atelier-card p {
+    margin: 10px 0 0;
+    color: var(--au-ink-soft);
+    font-size: 0.94rem;
+  }
+  @media (max-width: 820px) {
+    .au-atelier-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
