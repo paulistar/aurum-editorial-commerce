@@ -32,10 +32,20 @@ describe('Aurum Production HTTP Server', () => {
     assert.ok(res.headers.get('strict-transport-security'));
     assert.ok(res.headers.get('permissions-policy'));
     assert.match(res.headers.get('content-security-policy-report-only') || '', /default-src 'self'/);
+    assert.doesNotMatch(res.headers.get('content-security-policy-report-only') || '', /fonts\.googleapis\.com/);
 
     const html = await res.text();
     assert.match(html, /Maison Aurum/);
     assert.match(html, /aurum:journey/);
+    assert.match(html, /application\/ld\+json/);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com/);
+  });
+
+  it('serves /llms.txt for AI crawler discovery', async () => {
+    const res = await fetch(`${baseUrl}/llms.txt`);
+    assert.equal(res.status, 200);
+    const txt = await res.text();
+    assert.match(txt, /Maison Aurum/);
   });
 
   it('serves /atelier clean URL', async () => {

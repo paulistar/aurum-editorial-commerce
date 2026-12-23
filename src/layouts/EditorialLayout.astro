@@ -1,6 +1,44 @@
 ---
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/600.css';
 import '../styles/aurum.css';
-import { maisonMeta } from '../data/timepieces';
+import { maisonMeta, timepieces } from '../data/timepieces';
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: maisonMeta.brand,
+  description: maisonMeta.description,
+  email: maisonMeta.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: maisonMeta.city,
+  },
+};
+
+const catalogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${maisonMeta.brand} Timepiece Collection`,
+  numberOfItems: timepieces.length,
+  itemListElement: timepieces.map((watch, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Product',
+      sku: watch.ref,
+      name: watch.name,
+      description: watch.story,
+      category: watch.complication,
+      material: watch.material,
+    },
+  })),
+};
 
 interface Props {
   title?: string;
@@ -25,13 +63,8 @@ const atelierHref = `${base}/atelier`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(catalogJsonLd)} />
   </head>
 
   <body>

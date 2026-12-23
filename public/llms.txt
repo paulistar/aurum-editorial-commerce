@@ -1,0 +1,12 @@
+# Maison Aurum
+
+> Independent Horology & Editorial Objects crafted in Geneva.
+
+## Core Pages
+- `/` : Curated mechanical timepiece catalog with complication and case-material filtering.
+- `/atelier` : Craftsmanship philosophy, caliber finishing standards, and bespoke provenance.
+
+## Technical & Privacy Architecture
+- Self-hosted `@fontsource` typography with strict first-party `Content-Security-Policy-Report-Only`.
+- Zero third-party analytics or ad-pixel requests.
+- Structured `Organization` and `ItemList` JSON-LD metadata.
