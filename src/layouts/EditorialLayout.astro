@@ -9,11 +9,32 @@ import '@fontsource/newsreader/600.css';
 import '../styles/aurum.css';
 import { maisonMeta, timepieces } from '../data/timepieces';
 
+const serializeJsonLd = (payload: unknown) => JSON.stringify(payload).replace(/</g, '\\u003c');
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${maisonMeta.brand} | ${maisonMeta.tagline}`,
+  description = maisonMeta.description,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteOrigin = Astro.site ?? 'https://maisonaurum.example';
+const canonical = new URL(Astro.url.pathname, siteOrigin).href;
+const siteUrl = new URL(import.meta.env.BASE_URL, siteOrigin).href;
+const telemetryEndpoint = `${base}/api/telemetry`;
+const homeHref = `${base}/`;
+const atelierHref = `${base}/atelier`;
+
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: maisonMeta.brand,
   description: maisonMeta.description,
+  url: siteUrl,
   email: maisonMeta.email,
   address: {
     '@type': 'PostalAddress',
@@ -39,20 +60,6 @@ const catalogJsonLd = {
     },
   })),
 };
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = `${maisonMeta.brand} | ${maisonMeta.tagline}`,
-  description = maisonMeta.description,
-} = Astro.props;
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const homeHref = `${base}/`;
-const atelierHref = `${base}/atelier`;
 ---
 
 <!doctype html>
@@ -62,9 +69,10 @@ const atelierHref = `${base}/atelier`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
-    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(catalogJsonLd)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(orgJsonLd)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(catalogJsonLd)} />
   </head>
 
   <body>
@@ -87,14 +95,15 @@ const atelierHref = `${base}/atelier`;
       </div>
     </header>
 
-    <script is:inline>
+    <script is:inline define:vars={{ telemetryEndpoint }}>
       /* First-party PII-free telemetry: aurum:journey */
       (function () {
         var STORAGE_KEY = 'aurum:journey';
         function readJourney() {
           try {
             var raw = sessionStorage.getItem(STORAGE_KEY);
-            return raw ? JSON.parse(raw) : [];
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
           } catch (e) {
             return [];
           }
@@ -114,7 +123,7 @@ const atelierHref = `${base}/atelier`;
           if (navigator.sendBeacon && window.location.protocol.indexOf('http') === 0) {
             try {
               var blob = new Blob([JSON.stringify(entry)], { type: 'application/json' });
-              navigator.sendBeacon('/api/telemetry', blob);
+              navigator.sendBeacon(telemetryEndpoint, blob);
             } catch (e) {}
           }
         }

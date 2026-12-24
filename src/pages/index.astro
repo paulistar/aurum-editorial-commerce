@@ -209,6 +209,7 @@ const materials = ['All', '18k Rose Gold', 'Grade 5 Titanium', 'Platinum 950'];
     });
 
     function renderJourney(history) {
+      if (!Array.isArray(history)) history = [];
       var pre = document.getElementById('au-journey-pre');
       var cnt = document.getElementById('au-journey-count');
       if (cnt) cnt.textContent = history.length + ' events';

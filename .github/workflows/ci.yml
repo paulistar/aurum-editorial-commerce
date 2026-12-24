@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -19,7 +22,5 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build static bundle
-        run: npm run build
-      - name: Run server HTTP tests
+      - name: Build and run server HTTP tests
         run: npm test
